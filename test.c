@@ -1,11 +1,27 @@
 #include <stdio.h>
+#include <stdarg.h>
 
-int add (int a, int b)
+int	sum(int a, ...)
 {
-    return (a + b);
+    va_list args;
+	int total;
+	int i;
+
+	va_start(args, a);
+
+	total = 0;
+	i = 0;
+	while (i < a)
+	{
+		total += va_arg(args, int);
+		i++;
+	}
+	
+	va_end(args);
+	printf("%d\n", total);
 }
 
 int main()
 {
-    printf("the sum is : %d\n" ,add(10, 40));
+    sum(5, 10, 20, 30, 10, 10);
 }
