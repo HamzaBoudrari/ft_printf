@@ -18,10 +18,12 @@ int	sum(int a, ...)
 	}
 	
 	va_end(args);
-	printf("%d\n", total);
+	return(total);
 }
 
 int main()
 {
-    sum(5, 10, 20, 30, 10, 10);
+	int nb;
+    nb = sum(5, 10, 20, 30, 10, 10);
+	printf("%d", nb);
 }

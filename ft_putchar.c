@@ -6,13 +6,13 @@
 /*   By: haboudra <haboudra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 12:06:06 by haboudra          #+#    #+#             */
-/*   Updated: 2026/11/16 14:03:01 by haboudra         ###   ########.fr       */
+/*   Updated: 2026/11/18 18:36:01 by haboudra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int ft_putchar(char c)
+int	ft_putchar(char c)
 {
 	return (write(1, &c, 1));
 }
