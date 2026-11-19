@@ -4,8 +4,7 @@ CFLAGS	= -Wall -Wextra -Werror
 AR		= ar rcs
 RM		= rm -f
 
-SRCS	= ft_printf.c ft_strlen.c ft_putnbr.c ft_putnbr_unsint.c ft_putchar.c ft_puthex.c ft_putadrs.c \
-		main.c \
+SRCS	= ft_printf.c ft_output.c
 
 OBJS	= $(SRCS:.c=.o)
 

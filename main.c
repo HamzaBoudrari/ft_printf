@@ -1,4 +1,7 @@
 #include "ft_printf.h"
+#include <stdio.h>
+#include <limits.h>
+#include <stdlib.h>
 
 // int main()
 // {
@@ -13,51 +16,67 @@
 
 int main(void)
 {
-    int a;
-    int b;
+    int original;
+    int custom;
 
-    printf("========== ORIGINAL PRINTF ==========\n");
+    printf("\n========== TEST 1: CHAR ==========\n");
+    original = printf("Original: %c %c %c\n", 'A', '0', 42);
+    custom = ft_printf("Custom:   %c %c %c\n", 'A', '0', 42);
+    printf("Return: original=%d | custom=%d\n", original, custom);
 
-    a = printf("Char: %c\nString: %s\nPointer: %p\nInteger: %d\nUnsigned: %u\nHex: %x\nPercent: %%\n",
-        'A', "Hello 42", (void *)0x1234, -42, 42, 255);
+    printf("\n========== TEST 2: STRING ==========\n");
+    original = printf("Original: %s %s\n", "Hello", "");
+    custom = ft_printf("Custom:   %s %s\n", "Hello", "");
+    printf("Return: original=%d | custom=%d\n", original, custom);
 
-    printf("Return value: %d\n", a);
+    printf("\n========== TEST 3: NULL STRING ==========\n");
+    original = printf("Original: %s\n", (char *)NULL);
+    custom = ft_printf("Custom:   %s\n", (char *)NULL);
+    printf("Return: original=%d | custom=%d\n", original, custom);
 
-    printf("\n========== YOUR FT_PRINTF ==========\n");
+    printf("\n========== TEST 4: POINTER ==========\n");
+    int x = 42;
+    original = printf("Original: %p\n", (void *)&x);
+    custom = ft_printf("Custom:   %p\n", (void *)&x);
+    printf("Return: original=%d | custom=%d\n", original, custom);
 
-    b = ft_printf("Char: %c\nString: %s\nPointer: %p\nInteger: %d\nUnsigned: %u\nHex: %x\nPercent: %%\n",
-        'A', "Hello 42", (void *)0x1234, -42, 42, 255);
+    printf("\n========== TEST 5: INTEGER ==========\n");
+    original = printf("Original: %d %i %d %i\n",
+        0, -42, INT_MAX, INT_MIN);
+    custom = ft_printf("Custom:   %d %i %d %i\n",
+        0, -42, INT_MAX, INT_MIN);
+    printf("Return: original=%d | custom=%d\n", original, custom);
 
-    ft_printf("Return value: %d\n", b);
+    printf("\n========== TEST 6: UNSIGNED ==========\n");
+    original = printf("Original: %u %u %u\n",
+        0, 42, UINT_MAX);
+    custom = ft_printf("Custom:   %u %u %u\n",
+        0, 42, UINT_MAX);
+    printf("Return: original=%d | custom=%d\n", original, custom);
 
-    printf("\n========== COMPARISON ==========\n");
-    printf("printf return:    %d\n", a);
-    printf("ft_printf return: %d\n", b);
+    printf("\n========== TEST 7: HEXADECIMAL ==========\n");
+    original = printf("Original: %x %X %x %X\n",
+        0, 42, 255, UINT_MAX);
+    custom = ft_printf("Custom:   %x %X %x %X\n",
+        0, 42, 255, UINT_MAX);
+    printf("Return: original=%d | custom=%d\n", original, custom);
 
-    if (a == b)
-        printf("SUCCESS: Return values match!\n");
-    else
-        printf("FAIL: Return values differ!\n");
+    printf("\n========== TEST 8: PERCENT ==========\n");
+    original = printf("Original: %% %% %%\n");
+    custom = ft_printf("Custom:   %% %% %%\n");
+    printf("Return: original=%d | custom=%d\n", original, custom);
 
-	printf("\n========== ORIGINAL PRINTF ==========\n");
-printf("INT_MIN: %d\n", -2147483648);
-printf("INT_MAX: %d\n", 2147483647);
-printf("NULL string: %s\n", (char *)NULL);
-printf("NULL pointer: %p\n", NULL);
-printf("Zero: %u\n", 0);
-printf("Hex zero: %x\n", 0);
-printf("Upper hex: %X\n", 255);
-printf("Pointer: %p\n", (void *)0);
+    printf("\n========== TEST 9: MIXED ==========\n");
+    original = printf("Hello %s, number=%d, hex=%x, char=%c, percent=%%\n",
+        "42", -123, 255, 'A');
+    custom = ft_printf("Hello %s, number=%d, hex=%x, char=%c, percent=%%\n",
+        "42", -123, 255, 'A');
+    printf("Return: original=%d | custom=%d\n", original, custom);
 
-printf("\n========== YOUR FT_PRINTF ==========\n");
-ft_printf("INT_MIN: %d\n", -2147483648);
-ft_printf("INT_MAX: %d\n", 2147483647);
-ft_printf("NULL string: %s\n", (char *)NULL);
-ft_printf("NULL pointer: %p\n", NULL);
-ft_printf("Zero: %u\n", 0);
-ft_printf("Hex zero: %x\n", 0);
-ft_printf("Upper hex: %X\n", 255);
-ft_printf("Pointer: %p\n", (void *)0);
+    printf("\n========== TEST 10: NO ARGUMENTS ==========\n");
+    original = printf("Hello 42!\n");
+    custom = ft_printf("Hello 42!\n");
+    printf("Return: original=%d | custom=%d\n", original, custom);
 
     return (0);
 }

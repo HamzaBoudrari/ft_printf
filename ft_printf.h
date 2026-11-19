@@ -6,7 +6,7 @@
 /*   By: haboudra <haboudra@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 12:08:01 by haboudra          #+#    #+#             */
-/*   Updated: 2026/11/18 18:33:16 by haboudra         ###   ########.fr       */
+/*   Updated: 2026/11/19 13:54:07 by haboudra         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,11 +19,9 @@
 
 int		ft_printf(const char *format, ...);
 int		ft_putchar(char c);
-int		ft_putstr_pf(char *s);
+int		ft_putstr(char *s);
 int		ft_putnbr(long n);
-int		ft_putnbr_unsint(unsigned int n);
 int		ft_puthex(unsigned long n, int cs);
 int		ft_putadrs(void *p);
-size_t	ft_strlen(const char *s);
 
 #endif

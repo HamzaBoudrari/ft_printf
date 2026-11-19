@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdarg.h>
+#include <unistd.h>
 
 int	sum(int a, ...)
 {
@@ -23,7 +24,8 @@ int	sum(int a, ...)
 
 int main()
 {
-	int nb;
-    nb = sum(5, 10, 20, 30, 10, 10);
-	printf("%d", nb);
+	write(1, "%", 1);
+	// int nb;
+    // nb = sum(5, 10, 20, 30, 10, 10);
+	// printf("%d", nb);
 }
